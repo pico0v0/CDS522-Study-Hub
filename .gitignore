@@ -1,0 +1,15 @@
+# Original raw courseware & quiz exports (excluded from repo)
+课件和pdf/
+quiz问题/
+*.pptx
+*.docx
+
+# Superseded PDF builds
+*_v2.2.pdf
+
+# Python / OS / Editor artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/

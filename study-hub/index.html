@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDS522 商业数据管理 · 课件图书馆与期末刷题中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23991b1b'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold' font-size='22'%3E522%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=2.4" />
+</head>
+<body>
+  <!-- Top Sticky Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="返回首页">
+        <span class="brand-seal">CDS522</span>
+        <div class="brand-text">
+          <h1>商业数据管理 · 期末备考中心</h1>
+          <p>Business Data Management · Library &amp; Quiz Hub</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-tab active" data-tab="library">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>课件图书馆</span>
+        </button>
+        <button class="nav-tab" data-tab="quizzes">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>原题重做中心</span>
+        </button>
+        <button class="nav-tab" data-tab="mock">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>全真模拟考场</span>
+        </button>
+        <button class="nav-tab" data-tab="exam">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>期末考纲速览</span>
+        </button>
+        <button class="nav-tab" data-tab="guide">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>开卷速查宝典</span>
+        </button>
+      </nav>
+
+      <div class="header-tools">
+        <div class="search-box" id="globalSearchBox">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="globalSearchInput" placeholder="中/英搜索全部 362 页课件..." autocomplete="off" />
+          <div class="search-dropdown hidden" id="searchDropdown"></div>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="全局语言模式">
+          <button class="lang-btn" data-lang="en" title="默认仅显示英文原文，可按需点击每页/每题旁的译按钮">英文原文</button>
+          <button class="lang-btn active" data-lang="both" title="同时显示英文原文与中文翻译">中英对照</button>
+          <button class="lang-btn" data-lang="zh" title="优先展开所有中文翻译">中文优先</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prominent Final Exam Schedule & Venue Banner -->
+  <div class="exam-alert-bar" role="region" aria-label="期末考试时间与地点提醒">
+    <div class="exam-alert-inner">
+      <div class="exam-alert-main">
+        <span class="exam-alert-pill">📅 期末考试：2026年12月8日（星期二）18:00 – 20:00 <small>Tue, Dec 8, 2026</small></span>
+        <span class="exam-alert-pill exam-venue-pill">📍 考场地点：成龙体育馆（Jackie Chan Gymnasium）</span>
+        <span class="exam-alert-rule">📖 开卷笔试（仅限纸质资料 · 禁带电子设备 · 必须全英文作答）</span>
+      </div>
+      <div class="exam-countdown-pill" id="examCountdownBadge">⏳ 距开考计算中...</div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="app-main" id="appMain">
+    <!-- Dynamic views rendered by app.js -->
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>正在加载 362 页课件与 11 套 Quiz 数据...</p>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal for Zooming Slides / Diagrams -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-container">
+      <div class="lightbox-toolbar">
+        <span id="lightboxTitle">图片预览</span>
+        <div class="lightbox-actions">
+          <button class="btn btn-sm btn-ghost hidden" id="lightboxPrev">← 上一页</button>
+          <button class="btn btn-sm btn-ghost hidden" id="lightboxNext">下一页 →</button>
+          <button class="btn btn-sm btn-danger" id="lightboxClose">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="放大预览" />
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Prompt Copy Modal -->
+  <div class="modal-backdrop hidden" id="aiModal" role="dialog" aria-modal="true">
+    <div class="ai-modal-card">
+      <div class="ai-modal-header">
+        <div>
+          <h3>🤖 发送给 AI 批改提示词已生成</h3>
+          <p class="muted">本题没有唯一标准答案，已自动整合【题目背景 + 英文原题 + 你的作答 + 批改标准】。可直接粘贴给 AI 助教批改。</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="aiModalClose">✕</button>
+      </div>
+      <textarea id="aiPromptTextarea" class="ai-prompt-textarea" readonly></textarea>
+      <div class="ai-modal-footer">
+        <span class="copy-status" id="aiCopyStatus"></span>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="aiSelectAllBtn">全选文本</button>
+          <button class="btn btn-primary" id="aiCopyAgainBtn">📋 再次复制提示词</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- Modular Offline Data Scripts (Works directly over file:// without CORS) -->
+  <script src="data/manifest.js"></script>
+  <script src="data/decks/exam_review.js"></script>
+  <script src="data/decks/l01.js"></script>
+  <script src="data/decks/l02.js"></script>
+  <script src="data/decks/l03.js"></script>
+  <script src="data/decks/l04.js"></script>
+  <script src="data/decks/l05.js"></script>
+  <script src="data/decks/l06.js"></script>
+  <script src="data/decks/l07.js"></script>
+  <script src="data/decks/l08.js"></script>
+  <script src="data/decks/l09.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="data/mock_exams.js?v=2.2"></script>
+  <script src="data/openbook_guide.js?v=2.4"></script>
+  <script src="app.js?v=2.4"></script>
+</body>
+</html>
